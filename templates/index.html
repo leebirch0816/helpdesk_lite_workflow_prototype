@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="card" style="flex:1;">
+    <h2>Tickets</h2>
+    <p class="muted">Requesters see only their own tickets. Agents/Admins see all tickets.</p>
+  </div>
+  <div class="card" style="min-width: 220px;">
+    <a class="btn" href="{{ url_for('create_ticket') }}">+ New Ticket</a>
+  </div>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Priority</th>
+        <th>Status</th>
+        {% if current_user.role != "Requester" %}<th>Requester</th>{% endif %}
+        <th>Updated</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in tickets %}
+      <tr>
+        <td>#{{ t.ticket_id }}</td>
+        <td><a href="{{ url_for('ticket_detail', ticket_id=t.ticket_id) }}">{{ t.title }}</a></td>
+        <td>{{ t.category }}</td>
+        <td>{{ t.priority }}</td>
+        <td><span class="pill">{{ t.status }}</span></td>
+        {% if current_user.role != "Requester" %}<td>{{ t.requester }}</td>{% endif %}
+        <td class="muted">{{ t.updated_at }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7" class="muted">No tickets yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

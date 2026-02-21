@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Login (Demo)</h2>
+  <p class="muted">Select a demo user to simulate role-based access control.</p>
+
+  <form method="post">
+    <label>Demo user</label>
+    <select name="user_id" required>
+      {% for u in users %}
+        <option value="{{ u.user_id }}">{{ u.display_name }} ({{ u.role }}) - {{ u.username }}</option>
+      {% endfor %}
+    </select>
+    <div style="margin-top: 12px;">
+      <button class="btn" type="submit">Login</button>
+    </div>
+  </form>
+
+  <p class="muted" style="margin-top:12px;">
+    Demo accounts: requester1 / agent1 / admin1
+  </p>
+</div>
+{% endblock %}
